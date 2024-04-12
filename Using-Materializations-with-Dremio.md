@@ -268,6 +268,13 @@ You do not specify where to create reflections. Reflections are automatically cr
 
 ### Configuring Reflections
 
+Add the following to bottom of your dbt_project.yml file:
+```
+vars:
+      dremio:reflections_enabled: true
+```
+
+
 The table of configuration options below can be set under `vars` in your `dbt_project.yml` file. They can also be set in the reflection model’s sql file. In these two examples, `my_anchor` is a placeholder for the name of the dataset that the reflection is built from.
 
 **Example 1**
@@ -433,12 +440,38 @@ FROM public.countries
 ```
 
 # Using Multiple Environments
-A same dremio installation could handle several data environments (dev, prod, etc.). In order to group sources by environment, you can add the optional `environment` configuration in `.dbt/profiles.yml`to map data environments between Dremio and dbt :
+A same dremio installation could handle several data environments (dev, prod, etc.). Here is how the profile will look with two different object storage paths:
 
-* On Dremio: when adding a data source, add a desired prefix the name of the source. For example, if adding a Postgres data source containing ‘gold’ flight recordings data, name the data source `gold_flight_recordings`(alternatively you could go with almost any prefix: `prod`, `dev`, `bronze`, etc.).
-* Add the `environment: gold` configuration in `.dbt/profiles.yml`
-* In a dbt model: use  :`{{target.environment}}_flight_recordings` to resolve to `gold_flight_recordings`datasource
+```
+multiple_targets:
+  outputs:
+    dev:
+      dremio_space: '@user'
+      dremio_space_folder: no_schema
+      object_storage_path: firstpath
+      object_storage_source: myobjectstorage
+      password: 
+      port: 9047
+      software_host: my-test-host
+      threads: 1
+      type: dremio
+      use_ssl: false
+      user: 
+    prod:
+      dremio_space: '@user'
+      dremio_space_folder: no_schema
+      object_storage_path: secondpath
+      object_storage_source: myobjectstorage
+      password: 
+      port: 9047
+      software_host: my-test-host
+      threads: 1
+      type: dremio
+      use_ssl: false
+      user: 
+  target: dev 
+```
 
-This way you can separately configure input sources and output `tables/views` in `object storage/spaces`.
+Pass in --target prod in the dbt run command to choose the prod target, since dev is the default in the profile above:
 
-Note that the `environment` setting is not automatically present in a dbt profile.
+     `dbt run --target prod`
