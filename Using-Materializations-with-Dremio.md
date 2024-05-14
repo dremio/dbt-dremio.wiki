@@ -147,7 +147,8 @@ By default, incremental materializations are given the same name as the model us
 
 ### Specifying How to Increment
 The optional `incremental_strategy` config tells the incremental model how to insert data into tables that are already built from the model. 
-- `append`: Insert new records without updating or overwriting any existing data. This is the only option and is set by default.
+- `append`: Insert new records without updating or overwriting any existing data. This is the option that is set by default.
+- `merge`: Insert new records and update existing records that match the unique ID provided. 
 
 ### Specifying What to Do When a Schema Changes
 The `on_schema_change` configuration specifies how to update a table built from an incremental model when one or more columns are added to or removed from a schema. 
