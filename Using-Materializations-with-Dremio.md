@@ -1,3 +1,4 @@
+
 # Seeds
 For an overview of what seeds are, refer to [Seeds](https://docs.getdbt.com/docs/build/seeds) in the dbt documentation. 
 
@@ -48,7 +49,7 @@ Additional possible values for `table` materializations created directly from so
 - `excel`: Formats source tables as Microsoft Excel files.
 
 #### Additional Settings for the `excel` Value
-If using the `excel` format, there are additional settings; however, these do not show in PDS but rather only applied when running the VDS generated from the twin strategy.
+If using the `excel` format, there are additional settings; however, these do not show in PDS but rather only applied when running the VDS generated from the twin strategy.
 | Setting  | Description  |
 |---|---|
 | `extract_header` | Extract the column names from the first line of the file. |
@@ -56,7 +57,7 @@ If using the `excel` format, there are additional settings; however, these do 
 | `has_merged_cells` | Expands cells that have been merged in the Excel sheet. |
 
 ##### Additional Settings for the `text` Value
-If using the `text` format, there are additional settings; however, these do not show in PDS but rather only applied when running the VDS generated from the twin strategy.
+If using the `text` format, there are additional settings; however, these do not show in PDS but rather only applied when running the VDS generated from the twin strategy.
 | Settings  | Description  |
 |---|---|
 | `field_delimiter`  | Field Delimiter Character  |
@@ -269,11 +270,12 @@ You do not specify where to create reflections. Reflections are automatically cr
 
 ### Configuring Reflections
 
-Add the following to bottom of your dbt_project.yml file:
+To take reflections into account when it comes to metadata, add the following to bottom of your dbt_project.yml file:
 ```
 vars:
-      dremio:reflections_enabled: true
+      dremio:reflections_metadata_enabled: true
 ```
+Please keep in mind that this requires an admin user
 
 
 The table of configuration options below can be set under `vars` in your `dbt_project.yml` file. They can also be set in the reflection model’s sql file. In these two examples, `my_anchor` is a placeholder for the name of the dataset that the reflection is built from.
@@ -281,7 +283,8 @@ The table of configuration options below can be set under `vars` in your `dbt_pr
 **Example 1**
 
 ```
-{{ config(materialized='reflection', 
+{{ config(materialized='reflection',
+          name='this is the name',
           reflection_type='aggregate', 
           dimensions=['Datetime0'],
           measures=['Num3', 'Int2'], 
@@ -295,7 +298,7 @@ The table of configuration options below can be set under `vars` in your `dbt_pr
 {{ config(materialized='reflection', 
 reflection_type='aggregate', 
 dimensions=['Datetime0'], 
-dimensions_by_day=['Datetime0'], 
+date_dimensions=['Datetime0'], 
 measures=['Num3', 'Int2'], 
 computations=['MIN,SUM','COUNT'], 
 arrow_cache=true) }}
@@ -310,11 +313,14 @@ The model definition will not contain a `SELECT` statement, but a simple :
 
 | Configuration   | Reflection type   | Value | Default  |
 |---|---|---|---|
+| `name` | Both | Name of the refletion | Unnamed Reflection |
 | `reflection_type` | Both | `raw`, `aggregate` | raw  |
 | `display` | `raw` | Names of columns to include in a reflection, separated by commas | All columns |
 | `dimensions` | `aggregate` | Names of columns to use as dimension columns, separated by commas | All non-decimal, float, and double columns  |
+| `date_dimensions` | `aggregate` | Names of the columns to use with a `DATE` granularity | None
+| `distribute_by` | `aggregate` | Names of the columns to use as Distribution Fields | None
 | `measures` | `aggregate` | Names of columns to use as measure columns, separated by commas | All decimal, float, and double columns  |
-| `computations`  | `aggregate` | The list of computations to use. The supported computations are SUM, MIN, MAX, COUNT, and APPROX_COUNT_DISTINCT. This list maps directly to the list of measures. | SUM, COUNT for each measure  |
+| `computations`  | `aggregate` | The list of computations to use. The supported computations are SUM, MIN, MAX, COUNT, and APPROX_COUNT_DISTINCT. This list maps directly to the list of measures. | SUM, COUNT for each numeric measure, COUNT for others  |
 
 ### (Optional) Partitioning Reflections
 The `partitioning` configuration partitions a reflection. 
@@ -322,6 +328,7 @@ The `partitioning` configuration partitions a reflection.
 | Option | Value | Default | Comment |
 | ---- | ---- | ---- | ---- |
 | `partition_by` | Names of columns, separated by commas | N/A |  |
+| `partition_transform` | The list of transformations to use. The supported transformations are YEAR, MONTH, DAY, HOUR, BUCKET(n) and TRUNCATE(n). This list maps directly to the list of partitions. | Original/Identity |
 | `partition_method` | `striped`, `consolidated`| `striped` |  |
 | `localsort_by` | Names of columns, separated by commas | N/A | Used for sorting within each partition |
 
