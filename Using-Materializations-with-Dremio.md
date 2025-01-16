@@ -313,7 +313,7 @@ The model definition will not contain a `SELECT` statement, but a simple :
 
 | Configuration   | Reflection type   | Value | Default  |
 |---|---|---|---|
-| `name` | Both | Name of the refletion | Unnamed Reflection |
+| `name` | Both | Name of the refletion | Model alias if set, else model name |
 | `reflection_type` | Both | `raw`, `aggregate` | raw  |
 | `display` | `raw` | Names of columns to include in a reflection, separated by commas | All columns |
 | `dimensions` | `aggregate` | Names of columns to use as dimension columns, separated by commas | All non-decimal, float, and double columns  |
