@@ -366,15 +366,15 @@ The `partitioning` configuration partitions a reflection.
 # (Optional) Twin-Strategy Configuration
 Dremio tables can be created only in object storage and Dremio views can be created only in Dremio spaces. Therefore, the adapter uses a twin strategy to determine how to handle creating a view with the same name as an existing table and vice versa. 
 
-| Configuration  | Applicable Materializations  | Possible Values  | Default |
+| Configuration  | Applicable Materialization  | Possible Values  | Default |
 |---|---|---|---|
 | twin_strategy | every materialization but reflection | allow, prevent, clone | clone |
 
 ## The `allow` Strategy
-Allows materializations of different types to have the same names. For example, if the materialized view `"mySpace"."myFolder"."customers"` exists in a space, it is possible to materialize the table `"mySource"."myFolder"."customers"` in object storage. And vice-versa. 
+Allows materialization of different types to have the same names. For example, if the materialized view `"mySpace"."myFolder"."customers"` exists in a space, it is possible to materialize the table `"mySource"."myFolder"."customers"` in object storage. And vice-versa. 
 
 ## The `prevent` Strategy
-Prevents materializations of different types from having the same names. For example, if the materialized view `"mySpace"."myFolder"."customers"` exists in a space, then materializaing the table `"mySource"."myFolder"."customers"` in object storage drops `"mySpace"."myFolder"."customers"`. And vice-versa. 
+Prevents materialization of different types from having the same names. For example, if the materialized view `"mySpace"."myFolder"."customers"` exists in a space, then materializing the table `"mySource"."myFolder"."customers"` in object storage drops `"mySpace"."myFolder"."customers"`. And vice-versa. 
 
 ## The `clone` Strategy
 - If you materialize a table that has the same name as an existing view, the definition of the view is changed to a `select *` on the table. For example, if the materialized view `"mySpace"."myFolder"."customers"` exists in a space, and you materialize the table `"mySource"."myFolder"."customers"` in object storage, the definition of the view changes to `select * from {{ "mySource"."myFolder"."customers" }}`.
