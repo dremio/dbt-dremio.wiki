@@ -306,6 +306,15 @@ arrow_cache=true) }}
 -- depends_on: {{ ref('my_anchor') }}
 ```
 
+**Example 3**
+
+```
+{{ config(materialized='reflection',
+reflection_type='raw',
+display=['display_field_1', 'display_field_2', 'display_field_3']) }}
+-- depends_on: {{ ref('my_anchor') }}
+```
+
 The model definition will not contain a `SELECT` statement, but a simple :
 ```
  -- depends_on: {{ ref('my_anchor') }}
