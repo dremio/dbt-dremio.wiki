@@ -3,12 +3,18 @@
 For an overview of what seeds are, refer to [Seeds](https://docs.getdbt.com/docs/build/seeds) in the dbt documentation. 
 
 ## Where to Store Them
+- Enterprise Catalog [Dremio Enterprise Edition v26+]
+
+OR
+
 - Object storage
 - Scratch storage
 
 
 | Configuration | Description |
-| --- | --- |   
+| --- | --- |
+| `enterprise_catalog_namespace` | The name of the catalog in which to store seeds. The dbt alias is `datalake`. | 
+| `enterprise_catalog_folder` | The path in the catalog in which to store seeds. The dbt alias is `root_path`. | 
 | `object_storage_source` | The name of the filesystem in which to store seeds. The dbt alias is `datalake`.<br>The default value is `$scratch`. <ul><li>In Dremio Software, the `$scratch` location points by default to the `/scratch` directory under Dremio's configured [distributed cache location](https://docs.dremio.com/software/deployment/distributed-storage/) (`paths.dist` property in **dremio.conf**). There are no security protocols or permissions associated with this location -- it is readable and writable by all users.</li><li>If you are using Dremio Cloud, `$scratch` always points to the `/scratch` directory. You can find more information about this directory [here](https://docs.dremio.com/cloud/data/scratch/).</li></ul>Non-default values correspond to the name of a source in the **Object Storage** section of the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-Samples.png" alt="Object Storage section of the Datasets page in Dremio"/> | 
 | `object_storage_path` | The path in the filesystem in which to store seeds. The dbt alias is `root_path`.<br>The default is the root level of the filesystem, represented as the value `no_schema`.  Nested folders in the path are separated with periods.<br>Non-default values correspond to the path in this location in the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-SamplesPath.png" alt="Path shown on the Datasets page in Dremio"/> |
 
@@ -22,11 +28,17 @@ By default, seeds are given the same name as the file used to create them. Use t
 A Dremio table (also known as a physical dataset) is a `table` materialization that is either created directly from a source or is created from a seed.
 
 ### Where to Create Them
+- Enterprise Catalog [Dremio Enterprise Edition v26+]
+
+OR
+
 - Object storage
 - Scratch storage
 
 | Configuration | Description |
-| --- | --- |   
+| --- | --- |  
+| `enterprise_catalog_namespace` | The name of the catalog in which to store seeds. The dbt alias is `datalake`. | 
+| `enterprise_catalog_folder` | The path in the catalog in which to store seeds. The dbt alias is `root_path`. |  
 | `object_storage_source` | The name of the filesystem in which to create tables. The dbt alias is `datalake`.<br>The default value is `$scratch`. <ul><li>In Dremio Software, the `$scratch` location points by default to the `/scratch` directory under Dremio's configured [distributed cache location](https://docs.dremio.com/software/deployment/distributed-storage/) (`paths.dist` property in **dremio.conf**). There are no security protocols or permissions associated with this location -- it is readable and writable by all users.</li><li>If you are using Dremio Cloud, `$scratch` always points to the `/scratch` directory. You can find more information about this directory [here](https://docs.dremio.com/cloud/data/scratch/).</li></ul>Non-default values correspond to the name of a source in the **Object Storage** section of the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-Samples.png" alt="Object Storage section of the Datasets page in Dremio"/> | 
 | `object_storage_path` | The path in the filesystem in which to create tables. The dbt alias is `root_path`.<br>The default is the root level of the filesystem, represented as the value `no_schema`.  Nested folders in the path are separated with periods.<br>Non-default values correspond to the path in this location in the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-SamplesPath.png" alt="Path shown on the Datasets page in Dremio"/> |
 
@@ -135,11 +147,17 @@ The `partitioning` configuration partitions a `table` materialization.
 For an overview of what incremental models are, see [Incremental Models](https://docs.getdbt.com/docs/build/incremental-models) in the dbt documentation.
 
 ### Where to Create Them
+- Enterprise Catalog [Dremio Enterprise Edition v26+]
+
+OR
+
 - Object storage
 - Scratch storage
 
 | Configuration | Description |
 | --- | --- |   
+| `enterprise_catalog_namespace` | The name of the catalog in which to store seeds. The dbt alias is `datalake`. | 
+| `enterprise_catalog_folder` | The path in the catalog in which to store seeds. The dbt alias is `root_path`. |  
 | `object_storage_source` | The name of the filesystem in which to create tables from incremental models. The dbt alias is `datalake`.<br>The default value is `$scratch`. <ul><li>In Dremio Software, the `$scratch` location points by default to the `/scratch` directory under Dremio's configured [distributed cache location](https://docs.dremio.com/software/deployment/distributed-storage/) (`paths.dist` property in **dremio.conf**). There are no security protocols or permissions associated with this location -- it is readable and writable by all users.</li><li>If you are using Dremio Cloud, `$scratch` always points to the `/scratch` directory. You can find more information about this directory [here](https://docs.dremio.com/cloud/data/scratch/).</li></ul>Non-default values correspond to the name of a source in the **Object Storage** section of the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-Samples.png" alt="Object Storage section of the Datasets page in Dremio"/> | 
 | `object_storage_path` | The path in the filesystem in which to create tables from incremental models. The dbt alias is `root_path`.<br>The default is the root level of the filesystem, represented as the value `no_schema`.  Nested folders in the path are separated with periods.<br>Non-default values correspond to the path in this location in the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-SamplesPath.png" alt="Path shown on the Datasets page in Dremio"/> |
 
@@ -232,10 +250,16 @@ The `partitioning` configuration partitions an incremental materialization.
 A Dremio view (also known as a virtual dataset) is a `view` materialization that is based on a Dremio table.
 
 ### Where to Create Them
-In Dremio spaces.
+- Enterprise Catalog [Dremio Enterprise Edition v26+]
+
+OR
+
+- Dremio space.
 
 | Configuration | Description |
 | --- | --- | 
+| `enterprise_catalog_namespace` | The name of the catalog in which to store seeds. The dbt alias is `database`. | 
+| `enterprise_catalog_folder` | The path in the catalog in which to store seeds. The dbt alias is `schema`. |  
 | `dremio_space` | The value of the Dremio space in which to create views. The dbt alias is `database`.<br>The default value is `@<username>`, where `<username>` is the username in Dremio.<br>Non-default values correspond to the name in this location in the **Spaces** section of the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-Spaces.png" alt="Name of a space in Dremio"/> |
 | `dremio_space_folder` | The folder in the Dremio space in which to create views. The dbt alias is `schema`. <br>The default is the root level of the space, and is represented by the value `no_schema`. <br>Non-default values correspond to the path in this location in the Datasets page in Dremio: <img src="https://github.com/rheath-dremio/dbt-dremio/blob/main/wiki-images/dbt-SpacesPath.png" alt="Path within a space in Dremio"/> Nested folders are separated with periods. Do not include the root `no_schema` in the paths of views.|
 
@@ -373,7 +397,8 @@ The `partitioning` configuration partitions a reflection.
 
 
 # (Optional) Twin-Strategy Configuration
-Dremio tables can be created only in object storage and Dremio views can be created only in Dremio spaces. Therefore, the adapter uses a twin strategy to determine how to handle creating a view with the same name as an existing table and vice versa. 
+Users can configure the storage option to be **1) Enterprise Catalog** *(both tables and views in the same location)* or **2) Source & Space**.
+When **2)** is selected, Dremio tables can be created only in object storage and Dremio views can be created only in Dremio spaces. Therefore, the adapter uses a twin strategy to determine how to handle creating a view with the same name as an existing table and vice versa. 
 
 | Configuration  | Applicable Materialization  | Possible Values  | Default |
 |---|---|---|---|
